@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Budget Checker</title>
+
+  <!-- Remix icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Your main stylesheet (unchanged path) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+</head>
+
+<body>
+
+    <header class="header">
+        <header class="header">
+  <h1><i class="ri-wallet-3-line"></i> Smart Budget Checker</h1>
+
+  <!-- Dark mode toggle -->
+  <div class="theme-switch">
+    <label class="switch">
+      <input id="theme-toggle" type="checkbox">
+      <span class="slider round"></span>
+    </label>
+  </div>
+</header>
+
+    </header>
+
+    <main class="container">
+
+        <!-- Left Section -->
+        <section class="left-panel">
+
+            <!-- Summary Cards -->
+            <div class="summary">
+
+    <div class="card income-card">
+        <h3><i class="ri-money-dollar-circle-line"></i> Total Income</h3>
+        <p id="total-income" class="large">Ksh 0</p>
+    </div>
+
+    <div class="card expense-card">
+        <h3><i class="ri-shopping-bag-line"></i> Total Expenses</h3>
+        <p id="total-expense" class="large">Ksh 0</p>
+    </div>
+
+    <div class="card balance-card">
+        <h3><i class="ri-wallet-3-line"></i> Balance</h3>
+        <p id="balance" class="large">Ksh 0</p>
+    </div>
+
+</div>
+
+
+            <!-- Add Expense Form -->
+            <div class="form-card">
+                <h3>Add Expense</h3>
+
+                <form id="transaction-form">
+                    <select id="category" required>
+                        <option value="">Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <input type="number" id="amount" placeholder="Amount" required>
+                    <input type="text" id="description" placeholder="Description">
+
+                    <button type="submit" class="btn expense-btn">Add Expense</button>
+                </form>
+            </div>
+
+            <!-- Add Income Button -->
+            <button id="open-income-modal" class="btn income-btn">+ Add Income</button>
+
+        </section>
+
+        <!-- Right Section -->
+        <section class="right-panel">
+
+            <div class="card">
+                <h3>Expense Breakdown</h3>
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="card transactions-card">
+                <h3>Transactions</h3>
+                <ul id="transaction-list"></ul>
+            </div>
+
+            <div class="card ai-card">
+                <h3>AI Budget Analysis</h3>
+                <button id="analyze-btn" class="btn analyze-btn">Analyze</button>
+                <div id="analysis-result"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Income Modal -->
+    <div id="income-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Add Income</h2>
+            <input type="number" id="income-amount" placeholder="Amount">
+            <input type="text" id="income-description" placeholder="Description">
+
+            <button id="submit-income" class="btn income-btn">Save Income</button>
+            <button class="btn close-btn" id="close-income-modal">Cancel</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
